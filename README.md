@@ -1,16 +1,37 @@
-# React + Vite
+# Personal Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A task app I built with React to keep track of school, work and personal stuff.
 
-Currently, two official plugins are available:
+**Try it here:** https://mer-mlpq.github.io/Personal-task-manager/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Add, edit and delete tasks
+- Give each task a due date and a type (or make your own type)
+- Star important tasks and check off finished ones
+- Search by title or description
+- Switch between All, Starred, Active and Completed
+- Tasks are still there after you refresh the page
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the ESLint configuration
+React, JavaScript, CSS and Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How the search and filters work
+
+This was the hardest part for me. The app keeps one list of tasks. When you search or pick a filter, it goes through that list and only shows the tasks that match both. I don't keep a second filtered list, so there is nothing extra to update when a task changes.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/mer-mlpq/Personal-task-manager.git
+cd Personal-task-manager
+npm install
+npm run dev
+```
+
+Then open the link it prints in the terminal.
+
+## Good to know
+
+Tasks are saved in your browser with localStorage. There is no account or database, so they won't show up on another device. Custom types also disappear from the dropdown after a refresh, but tasks that use them keep their type.
