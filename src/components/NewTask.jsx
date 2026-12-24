@@ -57,7 +57,7 @@ const NewTask = ({
             title: form.title.value,
             description: form.description.value,
             date: form.date.value,
-            type: selectedType === "other" ? customType.trim() : selectedType,
+            type: selectedType === "other" ? customType.trim() || task.type : selectedType,
           };
         }
         return task;
@@ -238,13 +238,14 @@ const NewTask = ({
                 </button>
               </div>
             )}
-            {selectedType !== "other" && (
+            {(selectedType !== "other" || customTypeConfirmed) && (
               <textarea
                 id="description"
                 name="description"
                 rows={1}
                 placeholder="Enter description"
                 className="new-task-description indie-flower"
+                defaultValue={taskToEdit?.description}
               />
             )}
             <div className="new-task-decision">
